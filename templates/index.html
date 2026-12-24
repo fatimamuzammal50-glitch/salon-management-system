@@ -1,0 +1,864 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salon Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <aside class="sidebar">
+        <h2>Salon <span>Management</span></h2>
+        <p class="side-text">MANAGEMENT SYSTEM</p>
+
+        <nav>
+            <a href="#dashboard" class="active">Dashboard</a>
+            <a href="#customers">Customers</a>
+            <a href="#admin">Admin Panel</a>
+            <a href="#receptionist">Receptionist</a>
+            <a href="#staff">Beautician / Staff</a>
+            <a href="#billing">Billing & Payments</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>Salon Management</p>
+            <small>Management Dashboard</small>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header>
+            <div>
+                <h1>Welcome to Salon Management System</h1>
+                <p>Manage your salon activities in one place.</p>
+            </div>
+            <div class="profile">
+                <span>Admin</span>
+                <div class="profile-icon">A</div>
+            </div>
+        </header>
+
+        <section id="dashboard">
+            <h2>Dashboard Overview</h2>
+            <p class="description">Your salon at a glance</p>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <h3>Total Customers</h3>
+                    <h1>120</h1>
+                    <p>Registered customers</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Appointments</h3>
+                    <h1>25</h1>
+                    <p>Scheduled appointments</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Salon Services</h3>
+                    <h1>4</h1>
+                    <p>Available services</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Staff Members</h3>
+                    <h1>3</h1>
+                    <p>Available beauticians</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="customers" class="panel">
+            <h2>Customer Panel</h2>
+            <p class="description">Manage customer information and services.</p>
+
+            <h3>Customer Registration</h3>
+            <form id="customerForm">
+                <div class="form-group">
+                    <label>Customer Name</label>
+                    <input type="text" id="customerName" placeholder="Enter customer name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="customerPhone" placeholder="Enter phone number" required>
+                </div>
+
+                <button type="submit" class="btn">Register Customer</button>
+            </form>
+
+            <h3 class="table-heading">Registered Customers</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Customer Name</th>
+                        <th>Phone Number</th>
+                    </tr>
+                </thead>
+                <tbody id="customerList"></tbody>
+            </table>
+
+            <div class="module-grid">
+                <div class="module-card">
+                    <h3>Feedback & Rating</h3>
+                    <p>Collect customer reviews and ratings.</p>
+                    <a href="#feedback" class="btn">Open Module</a>
+                </div>
+
+                <div class="module-card">
+                    <h3>Visit History</h3>
+                    <p>View previous visits and completed services.</p>
+                    <a href="#history" class="btn">Open Module</a>
+                </div>
+
+                <div class="module-card">
+                    <h3>Loyalty & Rewards</h3>
+                    <p>Manage customer points and rewards.</p>
+                    <a href="#loyalty" class="btn">Open Module</a>
+                </div>
+
+                <div class="module-card">
+                    <h3>Service Recommendations</h3>
+                    <p>Recommend services based on customer history.</p>
+                    <a href="#recommendations" class="btn">Open Module</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="feedback" class="panel">
+            <h2>Customer Feedback & Rating</h2>
+            <p class="description">Collect customer reviews and ratings.</p>
+
+            <form id="feedbackForm">
+                <div class="form-group">
+                    <label>Customer Name</label>
+                    <input type="text" id="feedbackName" placeholder="Enter registered customer name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Rating</label>
+                    <select id="rating" required>
+                        <option value="">Select Rating</option>
+                        <option value="1">1 - Poor</option>
+                        <option value="2">2 - Fair</option>
+                        <option value="3">3 - Good</option>
+                        <option value="4">4 - Very Good</option>
+                        <option value="5">5 - Excellent</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Your Feedback</label>
+                    <textarea id="comment" placeholder="Write your feedback" rows="4" required></textarea>
+                </div>
+
+                <button type="submit" class="btn">Submit Feedback</button>
+            </form>
+
+            <h3 class="table-heading">Customer Reviews</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Customer</th>
+                        <th>Rating</th>
+                        <th>Feedback</th>
+                    </tr>
+                </thead>
+                <tbody id="feedbackList"></tbody>
+            </table>
+        </section>
+
+        <section id="history" class="panel">
+            <h2>Customer Visit History</h2>
+            <p class="description">Track previous visits and completed services.</p>
+
+            <form id="historyForm">
+                <div class="form-group">
+                    <label>Customer Name</label>
+                    <input type="text" id="historyName" placeholder="Enter customer name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Completed Service</label>
+                    <select id="completedService" required>
+                        <option value="">Select Service</option>
+                        <option value="Haircut">Haircut</option>
+                        <option value="Facial">Facial</option>
+                        <option value="Hair Styling">Hair Styling</option>
+                        <option value="Makeup">Makeup</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn">Add Visit</button>
+            </form>
+
+            <h3 class="table-heading">Visit Records</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Customer Name</th>
+                        <th>Completed Service</th>
+                    </tr>
+                </thead>
+                <tbody id="historyList"></tbody>
+            </table>
+        </section>
+
+        <section id="loyalty" class="panel">
+            <h2>Customer Loyalty & Rewards</h2>
+            <p class="description">Manage customer points, membership and rewards.</p>
+
+            <form id="loyaltyForm">
+                <div class="form-group">
+                    <label>Customer Name</label>
+                    <input type="text" id="loyaltyName" placeholder="Enter customer name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Bill Amount (Rs.)</label>
+                    <input type="number" id="billAmount" placeholder="Enter bill amount" min="0" required>
+                </div>
+
+                <button type="submit" class="btn">Calculate Rewards</button>
+            </form>
+
+            <h3 class="table-heading">Loyalty Records</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Customer Name</th>
+                        <th>Bill Amount</th>
+                        <th>Reward Points</th>
+                    </tr>
+                </thead>
+                <tbody id="loyaltyList"></tbody>
+            </table>
+        </section>
+
+        <section id="recommendations" class="panel">
+            <h2>Service Recommendations</h2>
+            <p class="description">Get service recommendations based on customer visit history.</p>
+
+            <form id="recommendationForm">
+                <div class="form-group">
+                    <label>Customer Name</label>
+                    <input type="text" id="recommendationName" placeholder="Enter customer name" required>
+                </div>
+
+                <button type="submit" class="btn">Get Recommendation</button>
+            </form>
+
+            <div id="recommendationResult"></div>
+        </section>
+
+        <section id="admin" class="panel">
+            <h2>Admin Panel</h2>
+            <p class="description">Manage salon operations and finances.</p>
+
+            <div class="module-grid">
+                <div class="module-card">
+                    <h3>Services & Prices</h3>
+                    <p>Manage salon services and their prices.</p>
+                    <a href="#services" class="btn">Open Module</a>
+                </div>
+
+                <div class="module-card">
+                    <h3>Beauty Packages</h3>
+                    <p>Manage packages and combo deals.</p>
+                    <a href="#packages" class="btn">Open Module</a>
+                </div>
+
+                <div class="module-card">
+                    <h3>Discounts & Offers</h3>
+                    <p>Calculate special discounts and offers.</p>
+                    <a href="#discounts" class="btn">Open Module</a>
+                </div>
+
+                <div class="module-card">
+                    <h3>Birthday Offers</h3>
+                    <p>Manage birthday discounts for customers.</p>
+                    <a href="#birthday" class="btn">Open Module</a>
+                </div>
+
+                <div class="module-card">
+                    <h3>Inventory & Stock</h3>
+                    <p>Manage salon products and stock levels.</p>
+                    <a href="#inventory" class="btn">Open Module</a>
+                </div>
+
+                <div class="module-card">
+                    <h3>Expenses & Profit</h3>
+                    <p>Calculate income, expenses and profit.</p>
+                    <a href="#expenses" class="btn">Open Module</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="panel">
+            <h2>Service Management</h2>
+            <p class="description">Add and manage salon services and prices.</p>
+
+            <form id="serviceForm">
+                <div class="form-group">
+                    <label>Service Name</label>
+                    <input type="text" id="serviceName" placeholder="Enter service name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Service Price (Rs.)</label>
+                    <input type="number" id="servicePrice" placeholder="Enter service price" min="1" required>
+                </div>
+
+                <button type="submit" class="btn">Add Service</button>
+            </form>
+
+            <h3 class="table-heading">Available Services</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Service Name</th>
+                        <th>Price (Rs.)</th>
+                    </tr>
+                </thead>
+                <tbody id="serviceList">
+                    <tr><td>Haircut</td><td>500</td></tr>
+                    <tr><td>Facial</td><td>1500</td></tr>
+                    <tr><td>Hair Styling</td><td>1000</td></tr>
+                    <tr><td>Makeup</td><td>3000</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="packages" class="panel">
+            <h2>Beauty Packages Management</h2>
+            <p class="description">Create and manage salon packages.</p>
+
+            <form id="packageForm">
+                <div class="form-group">
+                    <label>Package Name</label>
+                    <input type="text" id="packageName" placeholder="Enter package name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Package Price (Rs.)</label>
+                    <input type="number" id="packagePrice" placeholder="Enter package price" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Included Services</label>
+                    <input type="text" id="packageServices" placeholder="Enter included services" required>
+                </div>
+
+                <button type="submit" class="btn">Add Package</button>
+            </form>
+
+            <h3 class="table-heading">Available Packages</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Package Name</th>
+                        <th>Price (Rs.)</th>
+                        <th>Included Services</th>
+                    </tr>
+                </thead>
+                <tbody id="packageList">
+                    <tr><td>Basic Glow</td><td>2000</td><td>Facial, Haircut</td></tr>
+                    <tr><td>Party Look</td><td>4000</td><td>Makeup, Hair Styling</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="discounts" class="panel">
+            <h2>Discounts and Special Offers</h2>
+            <p class="description">Create special discounts and offers.</p>
+
+            <form id="discountForm">
+                <div class="form-group">
+                    <label>Offer Name</label>
+                    <input type="text" id="discountName" placeholder="Enter offer name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Discount Percentage</label>
+                    <input type="number" id="discountPercentage" min="1" max="100" placeholder="Enter discount percentage" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Offer Description</label>
+                    <input type="text" id="discountDescription" placeholder="Enter offer details" required>
+                </div>
+
+                <button type="submit" class="btn">Add Offer</button>
+            </form>
+
+            <h3 class="table-heading">Available Offers</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Offer Name</th>
+                        <th>Discount</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody id="discountList"></tbody>
+            </table>
+        </section>
+
+        <section id="birthday" class="panel">
+            <h2>Birthday Offers Management</h2>
+            <p class="description">Manage birthday discounts for customers.</p>
+
+            <form id="birthdayForm">
+                <div class="form-group">
+                    <label>Customer Name</label>
+                    <input type="text" id="birthdayName" placeholder="Enter customer name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Birthday Date</label>
+                    <input type="date" id="birthdayDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Birthday Discount (%)</label>
+                    <input type="number" id="birthdayDiscount" min="1" max="100" placeholder="Enter discount" required>
+                </div>
+
+                <button type="submit" class="btn">Add Birthday Offer</button>
+            </form>
+
+            <h3 class="table-heading">Birthday Offers</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Customer Name</th>
+                        <th>Birthday Date</th>
+                        <th>Discount</th>
+                    </tr>
+                </thead>
+                <tbody id="birthdayList"></tbody>
+            </table>
+        </section>
+
+        <section id="inventory" class="panel">
+            <h2>Inventory and Stock Management</h2>
+            <p class="description">Manage salon products and stock levels.</p>
+
+            <form id="inventoryForm">
+                <div class="form-group">
+                    <label>Item Name</label>
+                    <input type="text" id="itemName" placeholder="Enter item name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Quantity</label>
+                    <input type="number" id="itemQuantity" min="1" placeholder="Enter quantity" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Price (Rs.)</label>
+                    <input type="number" id="itemPrice" min="1" placeholder="Enter item price" required>
+                </div>
+
+                <button type="submit" class="btn">Add Stock</button>
+            </form>
+
+            <h3 class="table-heading">Inventory Records</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Item Name</th>
+                        <th>Quantity</th>
+                        <th>Price (Rs.)</th>
+                        <th>Total Value (Rs.)</th>
+                    </tr>
+                </thead>
+                <tbody id="inventoryList"></tbody>
+            </table>
+        </section>
+
+        <section id="expenses" class="panel">
+            <h2>Expense and Profit Management</h2>
+            <p class="description">Record expenses and calculate salon profit.</p>
+
+            <form id="expenseForm">
+                <div class="form-group">
+                    <label>Expense Name</label>
+                    <input type="text" id="expenseName" placeholder="Enter expense name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Expense Amount (Rs.)</label>
+                    <input type="number" id="expenseAmount" min="1" placeholder="Enter amount" required>
+                </div>
+
+                <button type="submit" class="btn">Add Expense</button>
+            </form>
+
+            <h3 class="table-heading">Expense Records</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Expense Name</th>
+                        <th>Amount (Rs.)</th>
+                    </tr>
+                </thead>
+                <tbody id="expenseList"></tbody>
+            </table>
+
+            <h3>Profit Calculation</h3>
+            <div class="form-group">
+                <label>Total Income (Rs.)</label>
+                <input type="number" id="totalIncome" min="0" placeholder="Enter total income">
+            </div>
+
+            <button type="button" class="btn" id="calculateProfit">Calculate Profit</button>
+            <h3 id="profitResult">Net Profit: Rs. 0</h3>
+        </section>
+
+        <section id="receptionist" class="panel">
+            <h2>Receptionist Panel</h2>
+            <p class="description">Manage appointments and customer queues.</p>
+
+            <h3>Appointment Booking</h3>
+            <form id="appointmentForm">
+                <div class="form-group">
+                    <label>Customer Name</label>
+                    <input type="text" id="appointmentName" placeholder="Enter customer name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Select Service</label>
+                    <select id="appointmentService" required>
+                        <option value="">Select Service</option>
+                        <option value="Haircut">Haircut</option>
+                        <option value="Facial">Facial</option>
+                        <option value="Hair Styling">Hair Styling</option>
+                        <option value="Makeup">Makeup</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Appointment Date</label>
+                    <input type="date" id="appointmentDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Appointment Time</label>
+                    <input type="time" id="appointmentTime" required>
+                </div>
+
+                <button type="submit" class="btn">Book Appointment</button>
+            </form>
+
+            <h3 class="table-heading">Appointment Records</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Customer</th>
+                        <th>Service</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+                <tbody id="appointmentList"></tbody>
+            </table>
+
+            <h3>Appointment Cancellation and No-Show Management</h3>
+            <form id="cancellationForm">
+                <div class="form-group">
+                    <label>Customer Name</label>
+                    <input type="text" id="cancelName" placeholder="Enter customer name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Appointment Date</label>
+                    <input type="date" id="cancelDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Status</label>
+                    <select id="appointmentStatus" required>
+                        <option value="">Select Status</option>
+                        <option value="Cancelled">Cancelled</option>
+                        <option value="No-Show">No-Show</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn">Update Appointment</button>
+            </form>
+
+            <h3 class="table-heading">Cancelled and No-Show Records</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Customer Name</th>
+                        <th>Appointment Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="cancellationList"></tbody>
+            </table>
+
+            <h3>Waiting List and Queue Management</h3>
+            <form id="queueForm">
+                <div class="form-group">
+                    <label>Customer Name</label>
+                    <input type="text" id="queueName" placeholder="Enter customer name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Select Service</label>
+                    <select id="queueService" required>
+                        <option value="">Select Service</option>
+                        <option value="Haircut">Haircut</option>
+                        <option value="Facial">Facial</option>
+                        <option value="Hair Styling">Hair Styling</option>
+                        <option value="Makeup">Makeup</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn">Add to Waiting List</button>
+            </form>
+
+            <h3 class="table-heading">Customer Queue</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Queue Number</th>
+                        <th>Customer Name</th>
+                        <th>Service</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="queueList"></tbody>
+            </table>
+        </section>
+
+        <section id="staff" class="panel">
+            <h2>Beautician / Staff Panel</h2>
+            <p class="description">Manage staff performance and availability.</p>
+
+            <h3>Beautician Performance Tracker</h3>
+            <form id="performanceForm">
+                <div class="form-group">
+                    <label>Beautician Name</label>
+                    <select id="beauticianName" required>
+                        <option value="">Select Beautician</option>
+                        <option value="Ayesha">Ayesha</option>
+                        <option value="Sana">Sana</option>
+                        <option value="Hira">Hira</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Completed Services</label>
+                    <input type="number" id="completedServices" min="0" placeholder="Enter completed services" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Customer Ratings</label>
+                    <input type="number" id="staffRating" min="1" max="5" placeholder="Rating from 1 to 5" required>
+                </div>
+
+                <button type="submit" class="btn">Add Performance</button>
+            </form>
+
+            <h3 class="table-heading">Performance Records</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Beautician</th>
+                        <th>Completed Services</th>
+                        <th>Customer Rating</th>
+                    </tr>
+                </thead>
+                <tbody id="performanceList"></tbody>
+            </table>
+
+            <h3>Staff Availability and Workload Management</h3>
+            <form id="availabilityForm">
+                <div class="form-group">
+                    <label>Beautician Name</label>
+                    <select id="availabilityName" required>
+                        <option value="">Select Beautician</option>
+                        <option value="Ayesha">Ayesha</option>
+                        <option value="Sana">Sana</option>
+                        <option value="Hira">Hira</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Availability</label>
+                    <select id="staffAvailability" required>
+                        <option value="">Select Availability</option>
+                        <option value="Available">Available</option>
+                        <option value="Busy">Busy</option>
+                        <option value="Unavailable">Unavailable</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Assigned Workload</label>
+                    <input type="number" id="staffWorkload" min="0" placeholder="Enter number of appointments" required>
+                </div>
+
+                <button type="submit" class="btn">Update Availability</button>
+            </form>
+
+            <h3 class="table-heading">Staff Availability Records</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Beautician</th>
+                        <th>Availability</th>
+                        <th>Workload</th>
+                    </tr>
+                </thead>
+                <tbody id="availabilityList"></tbody>
+            </table>
+
+            <h3>Staff Incentives Management</h3>
+            <form id="incentiveForm">
+                <div class="form-group">
+                    <label>Beautician Name</label>
+                    <select id="incentiveName" required>
+                        <option value="">Select Beautician</option>
+                        <option value="Ayesha">Ayesha</option>
+                        <option value="Sana">Sana</option>
+                        <option value="Hira">Hira</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Completed Services</label>
+                    <input type="number" id="incentiveServices" min="0" placeholder="Enter completed services" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Incentive Amount (Rs.)</label>
+                    <input type="number" id="incentiveAmount" min="0" placeholder="Enter incentive amount" required>
+                </div>
+
+                <button type="submit" class="btn">Add Incentive</button>
+            </form>
+
+            <h3 class="table-heading">Staff Incentive Records</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Beautician</th>
+                        <th>Completed Services</th>
+                        <th>Incentive Amount (Rs.)</th>
+                    </tr>
+                </thead>
+                <tbody id="incentiveList"></tbody>
+            </table>
+
+            <h3>Staff Attendance Management</h3>
+            <form id="attendanceForm">
+                <div class="form-group">
+                    <label>Beautician Name</label>
+                    <select id="attendanceName" required>
+                        <option value="">Select Beautician</option>
+                        <option value="Ayesha">Ayesha</option>
+                        <option value="Sana">Sana</option>
+                        <option value="Hira">Hira</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Attendance Date</label>
+                    <input type="date" id="attendanceDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Attendance Status</label>
+                    <select id="attendanceStatus" required>
+                        <option value="">Select Status</option>
+                        <option value="Present">Present</option>
+                        <option value="Absent">Absent</option>
+                        <option value="Leave">On Leave</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn">Mark Attendance</button>
+            </form>
+
+            <h3 class="table-heading">Attendance Records</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Beautician</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="attendanceList"></tbody>
+            </table>
+        </section>
+
+        <section id="billing" class="panel">
+            <h2>Billing & Payments</h2>
+            <p class="description">Manage customer bills and payments.</p>
+
+            <form id="billingForm">
+                <div class="form-group">
+                    <label>Customer Name</label>
+                    <input type="text" id="billingName" placeholder="Enter customer name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Select Service</label>
+                    <select id="billingService" required>
+                        <option value="">Select Service</option>
+                        <option value="Haircut">Haircut - Rs. 500</option>
+                        <option value="Facial">Facial - Rs. 1500</option>
+                        <option value="Hair Styling">Hair Styling - Rs. 1000</option>
+                        <option value="Makeup">Makeup - Rs. 3000</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Payment Method</label>
+                    <select id="paymentMethod" required>
+                        <option value="">Select Payment Method</option>
+                        <option value="Cash">Cash</option>
+                        <option value="Card">Card</option>
+                        <option value="Online">Online</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn">Generate Bill</button>
+            </form>
+
+            <h3 class="table-heading">Billing Records</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Customer</th>
+                        <th>Service</th>
+                        <th>Amount (Rs.)</th>
+                        <th>Payment Method</th>
+                    </tr>
+                </thead>
+                <tbody id="billingList"></tbody>
+            </table>
+        </section>
+
+        <footer>
+            <p>© 2026 Salon Management System</p>
+        </footer>
+
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
